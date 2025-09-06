@@ -1,39 +1,80 @@
-# Laravel Developer Pre-Interview Test
+# 🌍 Country — State — City CRUD (Laravel 11 + AJAX)
 
-## Instructions
+[![Laravel](https://img.shields.io/badge/Laravel-11.x-red)](https://laravel.com/docs/11.x)  
+[![PHP](https://img.shields.io/badge/PHP-8.2-blue)](https://www.php.net/)  
+[![License](https://img.shields.io/badge/License-MIT-green)](LICENSE)
 
-1. Fork this repository or clone and complete the test.
-2. Inside the `public` directory, you will find an `HTML` directory containing an HTML template. Use this template to build the front end for CRUD operations.
-3. Submit your solution as a GitHub repository link or a compressed file with your code.
-4. Ensure your code is well-structured, follows best practices, and includes comments where necessary.
+**Project type:** Laravel 11 application — Country, State, City management (CRUD) with **AJAX** (no page reload), jQuery and Bootstrap modals.  
+**Purpose:** Pre-interview test submission — demonstrates Eloquent relationships, validation rules, AJAX endpoints, and smooth UX.
 
-## Test Requirements
+---
 
-### 1. Country-State-City CRUD with SQL Relationships and AJAX
+## 🔎 Quick summary
+- Full CRUD for **Country**, **State**, **City** using AJAX (create / read / update / delete).  
+- Proper SQL relationships: `countries` → `states` → `cities`.  
+- AJAX responses are JSON; frontend updates without page reload.  
+- Server-side validation applied (unique per relation where needed).  
+- SweetAlert2 for delete confirmations; inline validation feedback in modals.
 
-- **Task**: Create a CRUD application for managing **countries**, **states**, and **cities** with the following requirements:
-    - A **country** can have multiple **states**.
-    - Each **state** can have multiple **cities**.
-    - Implement proper relationships between these models using SQL (foreign keys).
-- **Endpoints Required**:
-    - **Country**: `Create`, `Read`, `Update`, `Delete`
-    - **State**: `Create`, `Read`, `Update`, `Delete`
-    - **City**: `Create`, `Read`, `Update`, `Delete`
-- **AJAX Requirements**:
-    - All CRUD operations must be implemented using AJAX to handle data asynchronously.
-    - Display success/error messages without page reloads.
-- **Notes**:
-    - Use SQL relationships to manage associations between tables.
-    - Ensure that **country** or **state** cascades are deleted from associated **states** and **cities** as appropriate.
+---
 
-### 2. General Guidelines
+## ✅ Features
+- Create / Update / Delete countries, states, and cities using modal forms.  
+- Country → State → City hierarchical relationships.  
+- Unique constraints:
+  - State name is unique within a country.
+  - City name is unique within a state.
+- Cascading deletes supported (configure with migrations `onDelete('cascade')`).  
+- `escapeHtml()` used in JS to prevent XSS in table output.
 
-- Use **Laravel 11**.
-- **Code Quality**: Ensure clean, readable, and maintainable code.
-- **Comments**: Add comments explaining complex logic or unique solutions.
-- **Testing**: Add basic tests to verify that AJAX CRUD operations work as expected.
+---
 
-## Bonus Points
+## 📁 Project structure (relevant files)
 
-- **Validation Rules**: Use validation rules for each AJAX form submission (e.g., required fields, format validation).
+app/
+└─ Http/
+└─ Controllers/DeveloperTest/
+├─ CountryController.php
+├─ StateController.php
+└─ CityController.php
 
+app/
+└─ Models/
+├─ Country.php
+├─ State.php
+└─ City.php
+
+resources/views/
+└─ countries/states/cities
+├─ index.blade.php
+
+
+routes/
+└─ web.php
+
+---
+
+## 🔧 Installation (copy-paste)
+```bash
+# clone repo
+git clone https://github.com/YourUsername/your-repo-name.git
+cd your-repo-name
+
+# install PHP deps
+composer install
+
+# install frontend deps & build (if package.json present)
+npm install
+npm run dev
+
+# environment
+cp .env.example .env
+php artisan key:generate
+# update .env DB_* to your local DB
+
+# migrate
+php artisan migrate
+
+# serve
+php artisan serve
+# browse http://127.0.0.1:8000
